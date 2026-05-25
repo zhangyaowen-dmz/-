@@ -1,0 +1,30 @@
+
+spring:
+  datasource:
+    url: jdbc:mysql://pre-db:3306/example_db?useSSL=true&serverTimezone=Asia/Shanghai
+    username: pre_user
+    password: pre_pass
+  data:
+    redis:
+      host: pre-redis
+      port: 6379
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+minio:
+  endpoint: http://pre-minio:9000
+  access-key: pre_access
+  secret-key: pre_secret
+  bucket-name: example-pre
+
+sa-token:
+  timeout: 3600000
+
+logging:
+  level:
+    com.example: INFO
+
+cors:
+  allowed-origins: https://pre.example.com,https://pre-admin.example.com

@@ -1,0 +1,17 @@
+feat(scope): short description
+
+Detailed description of the changes (optional):
+- What was changed
+- Why it was changed
+- How it was tested
+
+Related issues (optional):
+- Fixes #
+- Related to #
+
+Checklist:
+- [ ] Code follows project style guidelines
+- [ ] Tests added/updated
+- [ ] Documentation updated
+- [ ] CI/CD passes
+- [ ] Reviewed by team member

@@ -1,0 +1,24 @@
+# 指定代码审核负责人
+
+# 后端代码
+backend/ @team-backend
+backend/src/main/java/com/example/controller/ @team-backend
+backend/src/main/java/com/example/service/ @team-backend
+backend/src/main/java/com/example/mapper/ @team-backend
+
+# 前端代码
+frontend/ @team-frontend
+frontend/src/ @team-frontend
+
+# 配置文件
+*.yml @team-devops
+*.yaml @team-devops
+Dockerfile @team-devops
+docker-compose.yml @team-devops
+
+# 文档
+docs/ @team-docs
+
+# 根目录配置
+pom.xml @team-backend
+package.json @team-frontend

@@ -1,0 +1,30 @@
+microservice:
+  enabled: false
+  service-name: example-service
+  register-center: nacos
+  config-center: nacos
+  gateway-url: http://gateway:8080
+
+  feign:
+    enabled: false
+  resttemplate:
+    enabled: true
+
+  connect-timeout: 5000
+  read-timeout: 10000
+
+  retry:
+    enabled: true
+    max-attempts: 3
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      default:
+        failure-rate-threshold: 50
+        slow-call-rate-threshold: 80
+        slow-call-duration-threshold: 2s
+        wait-duration-in-open-state: 60s
+        permitted-number-of-calls-in-half-open-state: 10
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 100

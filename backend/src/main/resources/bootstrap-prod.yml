@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: example-service
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR}
+      username: ${NACOS_USERNAME}
+      password: ${NACOS_PASSWORD}
+      config:
+        enabled: true
+        namespace: ${NACOS_CONFIG_NAMESPACE}
+        group: ${NACOS_CONFIG_GROUP}
+        file-extension: yaml
+        refresh-enabled: true
+        shared-configs:
+          - data-id: common-config.yaml
+            group: COMMON_GROUP
+            refresh: true
+            optional: true
+        extension-configs:
+          - data-id: datasource-config.yaml
+            group: ${NACOS_CONFIG_GROUP}
+            refresh: true
+            optional: false
+          - data-id: redis-config.yaml
+            group: ${NACOS_CONFIG_GROUP}
+            refresh: true
+            optional: false
+          - data-id: minio-config.yaml
+            group: ${NACOS_CONFIG_GROUP}
+            refresh: true
+            optional: false
+      discovery:
+        enabled: true
+        namespace: ${NACOS_DISCOVERY_NAMESPACE}
+        group: ${NACOS_DISCOVERY_GROUP}
+        register-enabled: true

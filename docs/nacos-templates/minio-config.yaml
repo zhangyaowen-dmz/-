@@ -1,0 +1,10 @@
+# MinIO对象存储配置模板
+
+minio:
+  endpoint: http://localhost:9000
+  access-key: admin
+  secret-key: admin123
+  bucket-name: example
+  secure: false
+  image-size-limit: 10MB
+  file-size-limit: 100MB

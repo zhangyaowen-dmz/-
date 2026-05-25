@@ -1,0 +1,17 @@
+# Redis配置模板
+
+spring:
+  data:
+    redis:
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+          max-wait: -1ms
+        shutdown-timeout: 100ms
+      cluster:
+        refresh:
+          period: 60000
+          timeout: 3000

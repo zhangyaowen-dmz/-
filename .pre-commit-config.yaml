@@ -1,0 +1,32 @@
+repos:
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v3.2.5
+    hooks:
+      - id: prettier
+        files: 'frontend/'
+        exclude: 'node_modules/'
+        
+  - repo: https://github.com/pre-commit/mirrors-eslint
+    rev: v8.57.0
+    hooks:
+      - id: eslint
+        files: 'frontend/'
+        exclude: 'node_modules/'
+        
+  - repo: local
+    hooks:
+      - id: checkstyle
+        name: Java Checkstyle
+        entry: mvn checkstyle:check -f backend/pom.xml
+        language: system
+        files: 'backend/src/main/java/'
+        pass_filenames: false
+        
+  - repo: local
+    hooks:
+      - id: backend-tests
+        name: Backend Tests
+        entry: mvn test -f backend/pom.xml -q
+        language: system
+        files: 'backend/src/'
+        pass_filenames: false
